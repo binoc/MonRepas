@@ -1,0 +1,110 @@
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #dcdde5;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.wrap {
+  flex-wrap: wrap;
+}
+
+.grid-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.big-button {
+  font-size: 24px;
+  padding: 16px;
+  flex: 1;
+}
+
+button {
+  border-radius: 10px;
+  border: 1px solid #cfd3e2;
+  background: #ffffff;
+  padding: 10px 12px;
+}
+
+button:hover {
+  background: #f0f4ff;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #cfd3e2;
+}
+
+.food-row {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr auto;
+  gap: 8px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border-radius: 999px;
+}
+
+.chip.active {
+  background: #dbe7ff;
+}
+
+.day-block {
+  border-top: 1px solid #eceefa;
+  padding-top: 8px;
+}
+
+.entry-item {
+  border: 1px solid #eceefa;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 8px;
+}
+
+.hint {
+  color: #7d5d00;
+}
+
+.dev-tools {
+  margin-top: 12px;
+}
