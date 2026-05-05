@@ -90,6 +90,12 @@ function App() {
     setView(saveAndNew ? "entry" : "home");
   }
 
+  async function handleSaveThumbWidth(value: number | null) {
+    if (!activeProfile) return;
+    await db.profiles.update(activeProfile.id, { thumbWidthCm: value });
+    setProfiles(await db.profiles.toArray());
+  }
+
   async function handleDeleteEntry(id: string) {
     if (!confirm("Cette action supprimera définitivement cette entrée. Continuer ?")) return;
     await db.foodEntries.delete(id);
@@ -170,6 +176,8 @@ function App() {
       {view === "entry" ? (
         <EntryWizard
           profileId={activeProfile.id}
+          historicalEntries={profileEntries}
+          thumbWidthCm={activeProfile.thumbWidthCm}
           initial={editingEntry}
           onCancel={() => {
             setEditingEntryId(null);
@@ -192,7 +200,15 @@ function App() {
       {view === "summary" ? <Summary entries={profileEntries} onBack={() => setView("home")} /> : null}
       {view === "export" ? <ExportPanel profiles={profiles} entries={profileEntries} onBack={() => setView("home")} onExport={(s, p) => void handleExport(s, p)} /> : null}
       {view === "privacy" ? <Privacy onBack={() => setView("home")} /> : null}
-      {view === "settings" ? <Settings trackingStartDate={trackingStartDate} onBack={() => setView("home")} onSave={(d) => void persistSettings({ trackingStartDate: d })} /> : null}
+      {view === "settings" ? (
+        <Settings
+          profile={activeProfile}
+          trackingStartDate={trackingStartDate}
+          onBack={() => setView("home")}
+          onSave={(d) => void persistSettings({ trackingStartDate: d })}
+          onSaveThumbWidth={(v) => void handleSaveThumbWidth(v)}
+        />
+      ) : null}
       {view === "data" ? (
         <DataPanel
           onBack={() => setView("home")}

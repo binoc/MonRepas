@@ -15,6 +15,12 @@ export class MonRepasDB extends Dexie {
       photos: "id,entryId,profileId",
       settings: "id",
     });
+    this.version(2).stores({
+      profiles: "id,name",
+      foodEntries: "id,profileId,dateTime,mealType,hungerBefore,lossOfControlLevel",
+      photos: "id,entryId,profileId",
+      settings: "id",
+    });
   }
 }
 
@@ -23,12 +29,17 @@ export const db = new MonRepasDB();
 export async function ensureDefaultProfiles(): Promise<Profile[]> {
   const current = await db.profiles.toArray();
   if (current.length > 0) {
-    return current;
+    const normalized = current.map((p) => ({
+      ...p,
+      thumbWidthCm: typeof p.thumbWidthCm === "number" ? p.thumbWidthCm : null,
+    }));
+    await db.profiles.bulkPut(normalized);
+    return normalized;
   }
   const now = new Date().toISOString();
   const defaults: Profile[] = [
-    { id: "marc", name: "Marc", createdAt: now, isDefault: true },
-    { id: "christine", name: "Christine", createdAt: now, isDefault: true },
+    { id: "marc", name: "Marc", createdAt: now, isDefault: true, thumbWidthCm: null },
+    { id: "christine", name: "Christine", createdAt: now, isDefault: true, thumbWidthCm: null },
   ];
   await db.profiles.bulkAdd(defaults);
   await db.settings.put({

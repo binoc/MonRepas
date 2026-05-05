@@ -5,6 +5,8 @@ export type Profile = {
   name: ProfileName;
   createdAt: string;
   isDefault: boolean;
+  // Largeur du pouce mesurée au plus large, en cm (1 décimale).
+  thumbWidthCm: number | null;
 };
 
 export type MealType =
